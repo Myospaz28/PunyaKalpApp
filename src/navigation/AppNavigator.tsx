@@ -1728,11 +1728,401 @@
 //   },
 // });
 
-import React from 'react';
-import { Platform, StyleSheet, View, Text } from 'react-native';
+// import React from 'react';
+// import { Platform, StyleSheet, View, Text } from 'react-native';
+
+// import {
+//   BottomTabBar,
+//   createBottomTabNavigator,
+//   type BottomTabBarProps,
+// } from '@react-navigation/bottom-tabs';
+
+// import {
+//   CommonActions,
+//   getFocusedRouteNameFromRoute,
+//   type NavigatorScreenParams,
+// } from '@react-navigation/native';
+
+// import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+// import { House, Flame, CalendarCheck, UserRound } from 'lucide-react-native';
+
+// import HomeScreen from '../screens/Home/HomeScreen';
+// import BookingScreen from '../screens/Booking/BookingScreen';
+// import ProfileScreen from '../screens/Profile/ProfileScreen';
+// import PoojaBookingNavigator from './PoojaBookingNavigator';
+
+// import type { Language } from '../types/auth.types';
+// import type { BookingStackParamList } from '../types/booking.types';
+
+// // ============================================
+// // APP TAB PARAM LIST
+// // ============================================
+
+// export type AppTabParamList = {
+//   Home: undefined;
+//   Pooja: NavigatorScreenParams<BookingStackParamList> | undefined;
+//   Bookings: undefined;
+//   Profile: undefined;
+// };
+
+// type Props = {
+//   language: Language;
+//   onChangeLanguage: () => void;
+// };
+
+// const Tab = createBottomTabNavigator<AppTabParamList>();
+
+// // ============================================
+// // COLORS
+// // ============================================
+
+// const C = {
+//   dark: '#3D0C02',
+//   gold: '#FFD98B',
+//   muted: '#80675B',
+//   white: '#FFFFFF',
+//   border: '#EADBCF',
+// };
+
+// // ============================================
+// // TRANSLATIONS
+// // ============================================
+
+// const labels = {
+//   en: {
+//     home: 'Home',
+//     pooja: 'Pooja',
+//     bookings: 'Bookings',
+//     profile: 'Profile',
+//   },
+
+//   mr: {
+//     home: 'मुख्यपृष्ठ',
+//     pooja: 'पूजा',
+//     bookings: 'बुकिंग',
+//     profile: 'प्रोफाइल',
+//   },
+
+//   hi: {
+//     home: 'होम',
+//     pooja: 'पूजा',
+//     bookings: 'बुकिंग',
+//     profile: 'प्रोफाइल',
+//   },
+// };
+
+// // ============================================
+// // BOTTOM TAB VISIBILITY
+// // ============================================
+
+// const POOJA_TAB_VISIBLE_ROUTE = 'PoojaList';
+
+// function BookingAwareTabBar(props: BottomTabBarProps) {
+//   const activeTab = props.state.routes[props.state.index];
+
+//   if (activeTab.name === 'Pooja') {
+//     const nestedRoute =
+//       getFocusedRouteNameFromRoute(activeTab) ?? POOJA_TAB_VISIBLE_ROUTE;
+
+//     if (nestedRoute !== POOJA_TAB_VISIBLE_ROUTE) {
+//       return null;
+//     }
+//   }
+
+//   return <BottomTabBar {...props} />;
+// }
+
+// // ============================================
+// // CUSTOM TAB LABEL
+// // ============================================
+
+// type TabLabelProps = {
+//   focused: boolean;
+//   color: string;
+//   label: string;
+// };
+
+// function CustomTabLabel({ focused, color, label }: TabLabelProps) {
+//   return (
+//     <View
+//       style={[styles.labelContainer, focused && styles.activeLabelContainer]}
+//     >
+//       <Text numberOfLines={1} style={[styles.labelText, { color }]}>
+//         {label}
+//       </Text>
+//     </View>
+//   );
+// }
+
+// // ============================================
+// // APP NAVIGATOR
+// // ============================================
+
+// export default function AppNavigator({ language, onChangeLanguage }: Props) {
+//   const insets = useSafeAreaInsets();
+
+//   const t = labels[language] || labels.en;
+
+//   const bottomInset = Math.max(insets.bottom, Platform.OS === 'ios' ? 8 : 6);
+
+//   return (
+//     <Tab.Navigator
+//       initialRouteName="Home"
+//       tabBar={props => <BookingAwareTabBar {...props} />}
+//       screenOptions={{
+//         headerShown: false,
+
+//         tabBarActiveTintColor: C.gold,
+//         tabBarInactiveTintColor: C.muted,
+
+//         tabBarStyle: [
+//           styles.tabBar,
+//           {
+//             height: 70 + bottomInset,
+//             paddingTop: 7,
+//             paddingBottom: bottomInset,
+//           },
+//         ],
+
+//         tabBarIconStyle: styles.tabBarIcon,
+//         tabBarItemStyle: styles.tabBarItem,
+
+//         tabBarHideOnKeyboard: true,
+//       }}
+//     >
+//       {/* ================================== */}
+//       {/* HOME TAB */}
+//       {/* ================================== */}
+
+//       <Tab.Screen
+//         name="Home"
+//         options={{
+//           tabBarLabel: ({ focused, color }) => (
+//             <CustomTabLabel focused={focused} color={color} label={t.home} />
+//           ),
+
+//           tabBarIcon: ({ color, focused }) => (
+//             <View
+//               style={[
+//                 styles.iconContainer,
+//                 focused && styles.activeIconContainer,
+//               ]}
+//             >
+//               <House size={22} color={color} strokeWidth={focused ? 2.7 : 2} />
+//             </View>
+//           ),
+//         }}
+//       >
+//         {() => <HomeScreen language={language} />}
+//       </Tab.Screen>
+
+//       {/* ================================== */}
+//       {/* NOTIFICATIONS SCREEN */}
+//       {/* ================================== */}
+
+//       {/* ================================== */}
+//       {/* POOJA TAB */}
+//       {/* ================================== */}
+
+//       <Tab.Screen
+//         name="Pooja"
+//         listeners={({ navigation }) => ({
+//           blur: () => {
+//             const poojaRoute = navigation
+//               .getState()
+//               .routes.find(r => r.name === 'Pooja');
+
+//             const nestedKey = poojaRoute?.state?.key;
+
+//             if (nestedKey) {
+//               navigation.dispatch({
+//                 ...CommonActions.reset({
+//                   index: 0,
+//                   routes: [{ name: 'PoojaList' }],
+//                 }),
+//                 target: nestedKey,
+//               });
+//             }
+//           },
+//         })}
+//         options={{
+//           tabBarLabel: ({ focused, color }) => (
+//             <CustomTabLabel focused={focused} color={color} label={t.pooja} />
+//           ),
+
+//           tabBarIcon: ({ color, focused }) => (
+//             <View
+//               style={[
+//                 styles.iconContainer,
+//                 focused && styles.activeIconContainer,
+//               ]}
+//             >
+//               <Flame size={22} color={color} strokeWidth={focused ? 2.7 : 2} />
+//             </View>
+//           ),
+//         }}
+//       >
+//         {() => <PoojaBookingNavigator language={language} />}
+//       </Tab.Screen>
+
+//       {/* ================================== */}
+//       {/* BOOKINGS TAB */}
+//       {/* ================================== */}
+
+//       <Tab.Screen
+//         name="Bookings"
+//         options={{
+//           tabBarLabel: ({ focused, color }) => (
+//             <CustomTabLabel
+//               focused={focused}
+//               color={color}
+//               label={t.bookings}
+//             />
+//           ),
+
+//           tabBarIcon: ({ color, focused }) => (
+//             <View
+//               style={[
+//                 styles.iconContainer,
+//                 focused && styles.activeIconContainer,
+//               ]}
+//             >
+//               <CalendarCheck
+//                 size={22}
+//                 color={color}
+//                 strokeWidth={focused ? 2.7 : 2}
+//               />
+//             </View>
+//           ),
+//         }}
+//       >
+//         {() => <BookingScreen language={language} />}
+//       </Tab.Screen>
+
+//       {/* ================================== */}
+//       {/* PROFILE TAB */}
+//       {/* ================================== */}
+
+//       <Tab.Screen
+//         name="Profile"
+//         options={{
+//           tabBarLabel: ({ focused, color }) => (
+//             <CustomTabLabel focused={focused} color={color} label={t.profile} />
+//           ),
+
+//           tabBarIcon: ({ color, focused }) => (
+//             <View
+//               style={[
+//                 styles.iconContainer,
+//                 focused && styles.activeIconContainer,
+//               ]}
+//             >
+//               <UserRound
+//                 size={22}
+//                 color={color}
+//                 strokeWidth={focused ? 2.7 : 2}
+//               />
+//             </View>
+//           ),
+//         }}
+//       >
+//         {() => (
+//           <ProfileScreen
+//             language={language}
+//             onChangeLanguage={onChangeLanguage}
+//           />
+//         )}
+//       </Tab.Screen>
+//     </Tab.Navigator>
+//   );
+// }
+
+// // ============================================
+// // STYLES
+// // ============================================
+
+// const styles = StyleSheet.create({
+//   tabBar: {
+//     backgroundColor: C.white,
+//     borderTopWidth: 1,
+//     borderTopColor: C.border,
+
+//     elevation: 14,
+
+//     shadowColor: C.dark,
+//     shadowOffset: {
+//       width: 0,
+//       height: -4,
+//     },
+//     shadowOpacity: 0.09,
+//     shadowRadius: 10,
+
+//     paddingHorizontal: 5,
+//   },
+
+//   tabBarItem: {
+//     justifyContent: 'center',
+//     alignItems: 'center',
+//   },
+
+//   tabBarIcon: {
+//     marginTop: 0,
+//   },
+
+//   // ICON BACKGROUND
+
+//   iconContainer: {
+//     width: 45,
+//     height: 34,
+//     borderRadius: 18,
+//     alignItems: 'center',
+//     justifyContent: 'center',
+//     backgroundColor: 'transparent',
+//   },
+
+//   activeIconContainer: {
+//     backgroundColor: C.dark,
+//     borderWidth: 1.3,
+//     borderColor: C.gold,
+//   },
+
+//   // LABEL BACKGROUND
+
+//   labelContainer: {
+//     paddingHorizontal: 9,
+//     paddingVertical: 3,
+//     borderRadius: 12,
+//     alignItems: 'center',
+//     justifyContent: 'center',
+//     backgroundColor: 'transparent',
+//   },
+
+//   activeLabelContainer: {
+//     backgroundColor: C.dark,
+//     borderWidth: 1,
+//     borderColor: C.gold,
+//   },
+
+//   labelText: {
+//     fontSize: 10,
+//     fontWeight: '800',
+//     includeFontPadding: false,
+//     textAlign: 'center',
+//   },
+// });
+
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  Animated,
+  Keyboard,
+  Platform,
+  Pressable,
+  StyleSheet,
+  View,
+} from 'react-native';
 
 import {
-  BottomTabBar,
   createBottomTabNavigator,
   type BottomTabBarProps,
 } from '@react-navigation/bottom-tabs';
@@ -1745,7 +2135,13 @@ import {
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { House, Flame, CalendarCheck, UserRound } from 'lucide-react-native';
+import {
+  House,
+  Flame,
+  CalendarCheck,
+  UserRound,
+  type LucideIcon,
+} from 'lucide-react-native';
 
 import HomeScreen from '../screens/Home/HomeScreen';
 import BookingScreen from '../screens/Booking/BookingScreen';
@@ -1796,14 +2192,12 @@ const labels = {
     bookings: 'Bookings',
     profile: 'Profile',
   },
-
   mr: {
     home: 'मुख्यपृष्ठ',
     pooja: 'पूजा',
     bookings: 'बुकिंग',
     profile: 'प्रोफाइल',
   },
-
   hi: {
     home: 'होम',
     pooja: 'पूजा',
@@ -1812,45 +2206,165 @@ const labels = {
   },
 };
 
-// ============================================
-// BOTTOM TAB VISIBILITY
-// ============================================
+const ICONS: Record<keyof AppTabParamList, LucideIcon> = {
+  Home: House,
+  Pooja: Flame,
+  Bookings: CalendarCheck,
+  Profile: UserRound,
+};
 
 const POOJA_TAB_VISIBLE_ROUTE = 'PoojaList';
 
-function BookingAwareTabBar(props: BottomTabBarProps) {
-  const activeTab = props.state.routes[props.state.index];
+// ============================================
+// SINGLE TAB BUTTON (icon + name ek pill mein)
+// ============================================
 
-  if (activeTab.name === 'Pooja') {
-    const nestedRoute =
-      getFocusedRouteNameFromRoute(activeTab) ?? POOJA_TAB_VISIBLE_ROUTE;
+type TabButtonProps = {
+  focused: boolean;
+  label: string;
+  Icon: LucideIcon;
+  onPress: () => void;
+  onLongPress: () => void;
+};
 
-    if (nestedRoute !== POOJA_TAB_VISIBLE_ROUTE) {
-      return null;
-    }
-  }
+function TabButton({
+  focused,
+  label,
+  Icon,
+  onPress,
+  onLongPress,
+}: TabButtonProps) {
+  const progress = useRef(new Animated.Value(focused ? 1 : 0)).current;
 
-  return <BottomTabBar {...props} />;
+  useEffect(() => {
+    Animated.spring(progress, {
+      toValue: focused ? 1 : 0,
+      friction: 9,
+      tension: 80,
+      useNativeDriver: false, // flexGrow native driver support nahi karta
+    }).start();
+  }, [focused, progress]);
+
+  const flexGrow = progress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [1, 2.5],
+  });
+
+  return (
+    <Animated.View style={[styles.item, { flexGrow }]}>
+      <Pressable
+        onPress={onPress}
+        onLongPress={onLongPress}
+        accessibilityRole="tab"
+        accessibilityLabel={label}
+        accessibilityState={{ selected: focused }}
+        android_ripple={{ color: C.border }}
+        style={({ pressed }) => [
+          styles.pill,
+          focused && styles.activePill,
+          pressed && styles.pressed,
+        ]}
+      >
+        <Icon
+          size={21}
+          color={focused ? C.gold : C.muted}
+          strokeWidth={focused ? 2.6 : 2}
+        />
+
+        {focused && (
+          <Animated.Text
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.8}
+            maxFontSizeMultiplier={1.2}
+            style={[styles.label, { opacity: progress }]}
+          >
+            {label}
+          </Animated.Text>
+        )}
+      </Pressable>
+    </Animated.View>
+  );
 }
 
 // ============================================
-// CUSTOM TAB LABEL
+// CUSTOM TAB BAR
 // ============================================
 
-type TabLabelProps = {
-  focused: boolean;
-  color: string;
-  label: string;
-};
+function PillTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
+  const insets = useSafeAreaInsets();
+  const [keyboardOpen, setKeyboardOpen] = useState(false);
 
-function CustomTabLabel({ focused, color, label }: TabLabelProps) {
+  // Keyboard khulne par tab bar hide
+  useEffect(() => {
+    const ios = Platform.OS === 'ios';
+
+    const show = Keyboard.addListener(
+      ios ? 'keyboardWillShow' : 'keyboardDidShow',
+      () => setKeyboardOpen(true),
+    );
+    const hide = Keyboard.addListener(
+      ios ? 'keyboardWillHide' : 'keyboardDidHide',
+      () => setKeyboardOpen(false),
+    );
+
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
+
+  const activeRoute = state.routes[state.index];
+
+  // Pooja ke andar wali screens par tab bar hide
+  const hiddenForPooja =
+    activeRoute.name === 'Pooja' &&
+    (getFocusedRouteNameFromRoute(activeRoute) ?? POOJA_TAB_VISIBLE_ROUTE) !==
+      POOJA_TAB_VISIBLE_ROUTE;
+
+  if (keyboardOpen || hiddenForPooja) {
+    return null;
+  }
+
   return (
-    <View
-      style={[styles.labelContainer, focused && styles.activeLabelContainer]}
-    >
-      <Text numberOfLines={1} style={[styles.labelText, { color }]}>
-        {label}
-      </Text>
+    <View style={[styles.wrapper, { paddingBottom: insets.bottom }]}>
+      <View style={styles.bar}>
+        {state.routes.map((route, index) => {
+          const focused = state.index === index;
+          const { options } = descriptors[route.key];
+          const name = route.name as keyof AppTabParamList;
+
+          const onPress = () => {
+            const event = navigation.emit({
+              type: 'tabPress',
+              target: route.key,
+              canPreventDefault: true,
+            });
+
+            if (!focused && !event.defaultPrevented) {
+              navigation.dispatch({
+                ...CommonActions.navigate(route.name, route.params),
+                target: state.key,
+              });
+            }
+          };
+
+          const onLongPress = () => {
+            navigation.emit({ type: 'tabLongPress', target: route.key });
+          };
+
+          return (
+            <TabButton
+              key={route.key}
+              focused={focused}
+              label={options.title ?? route.name}
+              Icon={ICONS[name]}
+              onPress={onPress}
+              onLongPress={onLongPress}
+            />
+          );
+        })}
+      </View>
     </View>
   );
 }
@@ -1860,73 +2374,23 @@ function CustomTabLabel({ focused, color, label }: TabLabelProps) {
 // ============================================
 
 export default function AppNavigator({ language, onChangeLanguage }: Props) {
-  const insets = useSafeAreaInsets();
-
   const t = labels[language] || labels.en;
-
-  const bottomInset = Math.max(insets.bottom, Platform.OS === 'ios' ? 8 : 6);
 
   return (
     <Tab.Navigator
       initialRouteName="Home"
-      tabBar={props => <BookingAwareTabBar {...props} />}
-      screenOptions={{
-        headerShown: false,
-
-        tabBarActiveTintColor: C.gold,
-        tabBarInactiveTintColor: C.muted,
-
-        tabBarStyle: [
-          styles.tabBar,
-          {
-            height: 70 + bottomInset,
-            paddingTop: 7,
-            paddingBottom: bottomInset,
-          },
-        ],
-
-        tabBarIconStyle: styles.tabBarIcon,
-        tabBarItemStyle: styles.tabBarItem,
-
-        tabBarHideOnKeyboard: true,
-      }}
+      tabBar={props => <PillTabBar {...props} />}
+      screenOptions={{ headerShown: false }}
     >
-      {/* ================================== */}
       {/* HOME TAB */}
-      {/* ================================== */}
-
-      <Tab.Screen
-        name="Home"
-        options={{
-          tabBarLabel: ({ focused, color }) => (
-            <CustomTabLabel focused={focused} color={color} label={t.home} />
-          ),
-
-          tabBarIcon: ({ color, focused }) => (
-            <View
-              style={[
-                styles.iconContainer,
-                focused && styles.activeIconContainer,
-              ]}
-            >
-              <House size={22} color={color} strokeWidth={focused ? 2.7 : 2} />
-            </View>
-          ),
-        }}
-      >
+      <Tab.Screen name="Home" options={{ title: t.home }}>
         {() => <HomeScreen language={language} />}
       </Tab.Screen>
 
-      {/* ================================== */}
-      {/* NOTIFICATIONS SCREEN */}
-      {/* ================================== */}
-
-      {/* ================================== */}
       {/* POOJA TAB */}
-      {/* ================================== */}
-
       <Tab.Screen
         name="Pooja"
+        options={{ title: t.pooja }}
         listeners={({ navigation }) => ({
           blur: () => {
             const poojaRoute = navigation
@@ -1946,87 +2410,17 @@ export default function AppNavigator({ language, onChangeLanguage }: Props) {
             }
           },
         })}
-        options={{
-          tabBarLabel: ({ focused, color }) => (
-            <CustomTabLabel focused={focused} color={color} label={t.pooja} />
-          ),
-
-          tabBarIcon: ({ color, focused }) => (
-            <View
-              style={[
-                styles.iconContainer,
-                focused && styles.activeIconContainer,
-              ]}
-            >
-              <Flame size={22} color={color} strokeWidth={focused ? 2.7 : 2} />
-            </View>
-          ),
-        }}
       >
         {() => <PoojaBookingNavigator language={language} />}
       </Tab.Screen>
 
-      {/* ================================== */}
       {/* BOOKINGS TAB */}
-      {/* ================================== */}
-
-      <Tab.Screen
-        name="Bookings"
-        options={{
-          tabBarLabel: ({ focused, color }) => (
-            <CustomTabLabel
-              focused={focused}
-              color={color}
-              label={t.bookings}
-            />
-          ),
-
-          tabBarIcon: ({ color, focused }) => (
-            <View
-              style={[
-                styles.iconContainer,
-                focused && styles.activeIconContainer,
-              ]}
-            >
-              <CalendarCheck
-                size={22}
-                color={color}
-                strokeWidth={focused ? 2.7 : 2}
-              />
-            </View>
-          ),
-        }}
-      >
+      <Tab.Screen name="Bookings" options={{ title: t.bookings }}>
         {() => <BookingScreen language={language} />}
       </Tab.Screen>
 
-      {/* ================================== */}
       {/* PROFILE TAB */}
-      {/* ================================== */}
-
-      <Tab.Screen
-        name="Profile"
-        options={{
-          tabBarLabel: ({ focused, color }) => (
-            <CustomTabLabel focused={focused} color={color} label={t.profile} />
-          ),
-
-          tabBarIcon: ({ color, focused }) => (
-            <View
-              style={[
-                styles.iconContainer,
-                focused && styles.activeIconContainer,
-              ]}
-            >
-              <UserRound
-                size={22}
-                color={color}
-                strokeWidth={focused ? 2.7 : 2}
-              />
-            </View>
-          ),
-        }}
-      >
+      <Tab.Screen name="Profile" options={{ title: t.profile }}>
         {() => (
           <ProfileScreen
             language={language}
@@ -2043,71 +2437,59 @@ export default function AppNavigator({ language, onChangeLanguage }: Props) {
 // ============================================
 
 const styles = StyleSheet.create({
-  tabBar: {
+  // Full width bar: sides aur bottom se chipka hua
+  wrapper: {
+    width: '100%',
     backgroundColor: C.white,
     borderTopWidth: 1,
     borderTopColor: C.border,
 
-    elevation: 14,
-
+    elevation: 16,
     shadowColor: C.dark,
-    shadowOffset: {
-      width: 0,
-      height: -4,
-    },
-    shadowOpacity: 0.09,
+    shadowOffset: { width: 0, height: -4 },
+    shadowOpacity: 0.1,
     shadowRadius: 10,
-
-    paddingHorizontal: 5,
   },
 
-  tabBarItem: {
-    justifyContent: 'center',
+  bar: {
+    flexDirection: 'row',
     alignItems: 'center',
+    height: 66,
+    paddingHorizontal: 6,
   },
 
-  tabBarIcon: {
-    marginTop: 0,
+  item: {
+    flexBasis: 0,
+    paddingHorizontal: 2,
   },
 
-  // ICON BACKGROUND
-
-  iconContainer: {
-    width: 45,
-    height: 34,
-    borderRadius: 18,
+  pill: {
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'transparent',
-  },
-
-  activeIconContainer: {
-    backgroundColor: C.dark,
+    height: 48,
+    paddingHorizontal: 8,
+    borderRadius: 24,
     borderWidth: 1.3,
-    borderColor: C.gold,
+    borderColor: 'transparent',
+    overflow: 'hidden',
   },
 
-  // LABEL BACKGROUND
-
-  labelContainer: {
-    paddingHorizontal: 9,
-    paddingVertical: 3,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'transparent',
-  },
-
-  activeLabelContainer: {
+  activePill: {
     backgroundColor: C.dark,
-    borderWidth: 1,
     borderColor: C.gold,
   },
 
-  labelText: {
-    fontSize: 10,
+  pressed: {
+    opacity: 0.8,
+  },
+
+  label: {
+    flexShrink: 1,
+    marginLeft: 7,
+    color: C.gold,
+    fontSize: 12.5,
     fontWeight: '800',
     includeFontPadding: false,
-    textAlign: 'center',
   },
 });

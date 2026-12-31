@@ -767,8 +767,7 @@ export default function VipPoojaDetailScreen({
             <Crown size={15} color="#FFD978" />
             <Text style={styles.heroEyebrow}>{t.badge}</Text>
           </View>
-          <Text style={styles.heroTitle}>{title}</Text>
-          <Text style={styles.heroSubtitle}>{description}</Text>
+
           <View style={styles.heroPill}>
             <Award size={15} color="#FFD978" />
             <Text style={styles.heroPillText}>PUNYAKALP VIP</Text>

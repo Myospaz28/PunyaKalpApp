@@ -492,11 +492,11 @@ export default function VipPoojaListScreen({ language }: Props) {
           </View>
           <Text style={styles.eyebrow}>{t.eyebrow}</Text>
           <Text style={styles.heroTitle}>{t.title}</Text>
-          <Text style={styles.heroSubtitle}>{t.subtitle}</Text>
+          {/* <Text style={styles.heroSubtitle}>{t.subtitle}</Text>
           <View style={styles.guestPill}>
             <Check size={13} color={C.gold} />
             <Text style={styles.guestText}>{t.guest}</Text>
-          </View>
+          </View> */}
           <View style={styles.heroAccent} />
         </View>
 
